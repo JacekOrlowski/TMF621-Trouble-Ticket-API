@@ -1,0 +1,106 @@
+# TMF621 Trouble Ticket API
+
+![Java 21](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot 3.5.8](https://img.shields.io/badge/Spring%20Boot-3.5.8-brightgreen)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-blue)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
+
+A tenant-scoped trouble ticket service built with Java 21, Spring Boot 3.5,
+PostgreSQL 16 and OAuth2 client credentials. It implements a **subset** of
+[TMF621 v5.0.1](microservices/trouble-ticket-api/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml).
+The [application contract](microservices/trouble-ticket-api/src/main/resources/static/openapi/trouble-ticket.yaml)
+drives both OpenAPI Generator and Swagger UI.
+
+## Try it locally
+
+Run `docker compose up --build` from the repository root. Docker publishes
+PostgreSQL on port 5432, the authorization server on 9000 and the API on 8080
+on the loopback interface. To override demo credentials, edit `.env` or copy `.env.example`
+to `.env` if it does not exist. Use these defaults only for local testing.
+
+1. Request an access token using the demo client.
+
+   ```sh
+   curl -sS -u ticket-client:demo-secret \
+     -d grant_type=client_credentials \
+     --data-urlencode 'scope=tickets.read tickets.write' \
+     http://localhost:9000/oauth2/token
+   ```
+
+2. Open [Swagger UI](http://localhost:8080/swagger-ui/index.html), click **Authorize**
+   and paste the value of `access_token` without quotes or the Bearer prefix.
+3. Create a ticket. Copy its returned `id` into the remaining requests.
+
+   ```json
+   {
+     "description": "No internet connection since 08:00",
+     "severity": "Major",
+     "ticketType": "Incident",
+     "priority": "High",
+     "relatedEntity": [{"role": "affectedService", "entity": {"id": "S1", "@referredType": "Service"}}],
+     "relatedParty": [{"role": "customer", "partyOrPartyRole": {"id": "P1", "@type": "PartyRef"}}],
+     "externalIdentifier": [{"owner": "CRM", "id": "INC-42"}]
+   }
+   ```
+
+4. Add a note with `{"text":"Restarted router"}`, close the ticket with
+   `{"status":"closed","statusChangeReason":"Connection restored"}` and retrieve it
+   to inspect `note` and `statusChangeHistory`.
+
+Use `docker compose down` to stop the stack. The database volume persists.
+The demo authorization server generates a fresh signing key on startup.
+Request a new token after restarting it.
+
+## API scope
+
+All paths are relative to `/tmf-api/troubleTicket/v5`.
+
+| Method | Path | Result |
+| --- | --- | --- |
+| POST | `/troubleTicket` | 201 with an acknowledged ticket and a Location header |
+| GET | `/troubleTicket` | 200 with the tenant's tickets, newest first |
+| GET | `/troubleTicket/{id}` | 200 with ticket details |
+| PATCH | `/troubleTicket/{id}` | 200 with the closed ticket |
+| POST | `/troubleTicket/{id}/note` | 201 with a server-dated note attributed to the JWT subject |
+
+The original specification illustrates adding a note with JSON Patch at
+`/note`. This demo reserves PATCH for closing with `application/json` and
+provides the dedicated note endpoint as an extension. Closing a ticket twice
+preserves the original reason and history. Notes may be added after closure.
+External identifiers are references. Each successful create request creates a new ticket.
+
+GET requires `tickets.read`. POST and PATCH require `tickets.write`.
+The JWT claim `tenant_id` controls access independently of the submitted
+`relatedParty`. A ticket belonging to another tenant returns 404.
+The demo server issues tokens for one tenant. Integration tests exercise multiple tenants.
+
+## Architecture and tests
+
+The controller implements a generated Spring interface with Bean Validation.
+The service owns transactions and status changes. MapStruct maps generated DTOs
+to JPA entities and embedded values. Spring Data JPA queries include the tenant.
+Ordered collections preserve note and status history. Optimistic locking detects
+concurrent edits and returns 409. Hibernate updates the local demo schema on startup.
+
+Open `TMF621-Trouble-Ticket-API/pom.xml` as a project in IntelliJ IDEA. Set `JAVA_HOME` to JDK 21 and start
+Docker for the PostgreSQL Testcontainers tests. Run the Maven wrapper from the root.
+
+```sh
+./mvnw clean verify
+```
+
+On Windows use `mvnw.cmd clean verify`. To build one module add
+`-pl microservices/trouble-ticket-api -am` or `-pl microservices/auth-server -am`.
+Each module writes an executable Spring Boot JAR to its own `target/` directory.
+
+## License
+
+This project is licensed under the [Apache License, Version 2.0](LICENSE).
+See [Third-party notices](THIRD_PARTY_NOTICES.md) for attribution and licensing
+details for the TMF621 specification and Apache Maven Wrapper.
+
+## Disclaimer
+
+This project is an independent open-source implementation of a subset of the
+TM Forum TMF621 Trouble Ticket Management API v5.0.1.
+TM Forum has no affiliation with this project and has neither endorsed nor certified it.

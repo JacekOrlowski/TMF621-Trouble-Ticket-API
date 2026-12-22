@@ -1,0 +1,46 @@
+name: tmf621-trouble-ticket-api
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tmf621
+      POSTGRES_USER: tmf621
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-tmf621}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U tmf621 -d tmf621"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  auth-server:
+    build:
+      context: .
+      dockerfile: microservices/auth-server/Dockerfile
+    environment:
+      CLIENT_SECRET: ${CLIENT_SECRET:-demo-secret}
+      TENANT_ID: ${TENANT_ID:-demo-tenant}
+    ports:
+      - "127.0.0.1:9000:9000"
+  api:
+    build:
+      context: .
+      dockerfile: microservices/trouble-ticket-api/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tmf621
+      DB_USER: tmf621
+      DB_PASSWORD: ${DB_PASSWORD:-tmf621}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080/tmf-api/troubleTicket/v5}
+      JWT_JWK_SET_URI: http://auth-server:9000/oauth2/jwks
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      auth-server:
+        condition: service_started
+      db:
+        condition: service_healthy
+volumes:
+  postgres-data:

@@ -1,0 +1,198 @@
+openapi: 3.0.3
+info:
+  title: Trouble Ticket API
+  version: 1.0.0
+  description: TMF621 v5.0.1 subset with a dedicated note endpoint. Access is scoped by tenant_id.
+servers:
+  - url: /tmf-api/troubleTicket/v5
+security:
+  - bearerAuth: []
+paths:
+  /troubleTicket:
+    post:
+      tags: [TroubleTicket]
+      operationId: createTroubleTicket
+      summary: Create a ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TroubleTicketCreate' }
+      responses:
+        '201':
+          description: Acknowledged
+          headers:
+            Location:
+              schema: { type: string, format: uri }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TroubleTicket' }
+        '400': { $ref: '#/components/responses/Invalid' }
+    get:
+      tags: [TroubleTicket]
+      operationId: listTroubleTickets
+      summary: List the customer's tickets, newest first
+      responses:
+        '200':
+          description: Tickets
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/TroubleTicket' }
+  /troubleTicket/{id}:
+    parameters:
+      - $ref: '#/components/parameters/TicketId'
+    get:
+      tags: [TroubleTicket]
+      operationId: retrieveTroubleTicket
+      summary: Retrieve a ticket
+      responses:
+        '200': { $ref: '#/components/responses/Ticket' }
+        '404': { $ref: '#/components/responses/Missing' }
+    patch:
+      tags: [TroubleTicket]
+      operationId: closeTroubleTicket
+      summary: Close a ticket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TroubleTicketClose' }
+      responses:
+        '200': { $ref: '#/components/responses/Ticket' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '404': { $ref: '#/components/responses/Missing' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /troubleTicket/{id}/note:
+    post:
+      tags: [TroubleTicket]
+      operationId: addTroubleTicketNote
+      summary: Add a note (local extension)
+      parameters:
+        - $ref: '#/components/parameters/TicketId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NoteCreate' }
+      responses:
+        '201':
+          description: Note added
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '404': { $ref: '#/components/responses/Missing' }
+        '409': { $ref: '#/components/responses/Conflict' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    TicketId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Ticket:
+      description: Ticket details
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/TroubleTicket' }
+    Missing: { description: Ticket not found }
+    Invalid: { description: Invalid request }
+    Conflict: { description: Concurrent update. Retrieve the current ticket and retry. }
+  schemas:
+    TroubleTicketCreate:
+      type: object
+      required: [description, severity, ticketType]
+      properties:
+        '@type': { type: string, default: TroubleTicket, maxLength: 80 }
+        name: { type: string, maxLength: 255, example: Broadband outage }
+        description: { type: string, pattern: '[\s\S]*\S[\s\S]*', maxLength: 4000, example: 'No connection since 08:00' }
+        severity: { type: string, pattern: '[\s\S]*\S[\s\S]*', maxLength: 80, example: Major }
+        ticketType: { type: string, pattern: '[\s\S]*\S[\s\S]*', maxLength: 80, example: Incident }
+        priority: { type: string, maxLength: 80, example: High }
+        relatedEntity:
+          type: array
+          items: { $ref: '#/components/schemas/RelatedEntity' }
+        relatedParty:
+          type: array
+          items: { $ref: '#/components/schemas/RelatedParty' }
+        externalIdentifier:
+          type: array
+          items: { $ref: '#/components/schemas/ExternalIdentifier' }
+    TroubleTicket:
+      allOf:
+        - $ref: '#/components/schemas/TroubleTicketCreate'
+        - type: object
+          properties:
+            id: { type: string, format: uuid }
+            href: { type: string, format: uri }
+            creationDate: { type: string, format: date-time }
+            lastUpdate: { type: string, format: date-time }
+            status: { $ref: '#/components/schemas/TroubleTicketStatus' }
+            statusChangeDate: { type: string, format: date-time }
+            statusChangeReason: { type: string }
+            statusChangeHistory:
+              type: array
+              items: { $ref: '#/components/schemas/StatusChange' }
+            note:
+              type: array
+              items: { $ref: '#/components/schemas/Note' }
+    TroubleTicketStatus:
+      type: string
+      enum: [acknowledged, closed]
+    TroubleTicketClose:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [closed], example: closed }
+        statusChangeReason: { type: string, maxLength: 1000, example: Connection restored }
+    StatusChange:
+      type: object
+      properties:
+        status: { $ref: '#/components/schemas/TroubleTicketStatus' }
+        statusChangeDate: { type: string, format: date-time }
+        statusChangeReason: { type: string }
+    NoteCreate:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, pattern: '[\s\S]*\S[\s\S]*', maxLength: 4000, example: Router restarted }
+    Note:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        author: { type: string }
+        date: { type: string, format: date-time }
+        text: { type: string }
+    RelatedEntity:
+      type: object
+      required: [role, entity]
+      properties:
+        role: { type: string, maxLength: 255, example: affectedService }
+        entity: { $ref: '#/components/schemas/ResourceRef' }
+    RelatedParty:
+      type: object
+      required: [role, partyOrPartyRole]
+      properties:
+        role: { type: string, maxLength: 255, example: customer }
+        partyOrPartyRole: { $ref: '#/components/schemas/ResourceRef' }
+    ResourceRef:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, maxLength: 255, example: '123' }
+        href: { type: string, maxLength: 1024 }
+        name: { type: string, maxLength: 255 }
+        '@type': { type: string, maxLength: 255 }
+        '@referredType': { type: string, maxLength: 255 }
+    ExternalIdentifier:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, maxLength: 255, example: INC-123 }
+        owner: { type: string, maxLength: 255, example: CRM }
+        externalIdentifierType: { type: string, maxLength: 255, example: Incident }

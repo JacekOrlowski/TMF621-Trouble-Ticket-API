@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tmf621}
+    username: ${DB_USER:tmf621}
+    password: ${DB_PASSWORD:tmf621}
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.default_batch_fetch_size: 32
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://localhost:9000}
+          jwk-set-uri: ${JWT_JWK_SET_URI:http://localhost:9000/oauth2/jwks}
+  mvc:
+    problemdetails:
+      enabled: false
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    url: /openapi/trouble-ticket.yaml
+    disable-swagger-default-url: true
+    persist-authorization: false
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+tmf:
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080/tmf-api/troubleTicket/v5}

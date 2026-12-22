@@ -1,0 +1,15 @@
+package tmf621.api.persistence;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+@Embeddable
+public record NoteEntity(
+        UUID id,
+        String author,
+        @Column(name = "created_at") OffsetDateTime date,
+        @Column(length = 4000, nullable = false) String text
+) {}

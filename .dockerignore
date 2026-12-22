@@ -1,0 +1,7 @@
+*
+!pom.xml
+!microservices/
+microservices/*/*
+!microservices/*/pom.xml
+!microservices/*/src/
+**/.DS_Store
