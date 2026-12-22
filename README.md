@@ -1,5 +1,6 @@
 # TMF621 Trouble Ticket API
 
+[![CI](https://github.com/JacekOrlowski/TMF621-Trouble-Ticket-API/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/JacekOrlowski/TMF621-Trouble-Ticket-API/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot 3.5.8](https://img.shields.io/badge/Spring%20Boot-3.5.8-brightgreen)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-blue)
@@ -74,13 +75,49 @@ The JWT claim `tenant_id` controls access independently of the submitted
 `relatedParty`. A ticket belonging to another tenant returns 404.
 The demo server issues tokens for one tenant. Integration tests exercise multiple tenants.
 
-## Architecture and tests
+## Architecture
+
+```mermaid
+flowchart TD
+    Client["API client (curl)"]
+    Swagger["Swagger UI"]
+    Auth["OAuth2 authorization server :9000"]
+
+    subgraph API["Trouble Ticket API :8080"]
+        Security["Spring Security"]
+        Controller["TroubleTicketController"]
+        Service["TroubleTicketService"]
+        Mapper["TroubleTicketMapper (MapStruct)"]
+        Repository["TroubleTicketRepository (Spring Data JPA)"]
+
+        Security -->|Validate JWT and check scopes| Controller
+        Controller -->|Pass tenant_id and request data| Service
+        Service -->|Map DTOs and entities| Mapper
+        Service -->|Read and write tenant data| Repository
+    end
+
+    DB[("PostgreSQL 16 :5432")]
+    Client -->|Request JWT with client credentials| Auth
+    Client -->|Bearer JWT| Security
+    Swagger -->|Bearer JWT| Security
+    Security -.->|Fetch public keys via JWKS| Auth
+    Repository -->|Hibernate| DB
+```
+
+In the Swagger UI workflow, obtain a token with curl and paste it into **Authorize**.
+Spring Security verifies the token locally using the authorization server's public keys.
 
 The controller implements a generated Spring interface with Bean Validation.
 The service owns transactions and status changes. MapStruct maps generated DTOs
 to JPA entities and embedded values. Spring Data JPA queries include the tenant.
 Ordered collections preserve note and status history. Optimistic locking detects
 concurrent edits and returns 409. Hibernate updates the local demo schema on startup.
+
+## Build and tests
+
+GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on pushes to `main`
+and pull requests targeting `main`. It builds both services with Java 21 and runs
+the integration tests against a temporary PostgreSQL 16 instance managed by Testcontainers.
 
 Open `TMF621-Trouble-Ticket-API/pom.xml` as a project in IntelliJ IDEA. Set `JAVA_HOME` to JDK 21 and start
 Docker for the PostgreSQL Testcontainers tests. Run the Maven wrapper from the root.
