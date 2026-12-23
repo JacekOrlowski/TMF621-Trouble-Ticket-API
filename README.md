@@ -113,6 +113,26 @@ to JPA entities and embedded values. Spring Data JPA queries include the tenant.
 Ordered collections preserve note and status history. Optimistic locking detects
 concurrent edits and returns 409. Hibernate updates the local demo schema on startup.
 
+## Architecture Evolution
+
+The roadmap keeps the five REST operations and their integration tests as a
+baseline while the internal architecture evolves. The version numbers below
+identify project milestones. The reference specification remains TMF621 v5.0.1.
+
+| Version | Architecture | Key concepts | Status |
+| --- | --- | --- | --- |
+| v1.0.0 | Layered architecture | Anemic domain model, business logic in services, JPA persistence | Completed |
+| v2.0.0 | Hexagonal architecture with Domain-Driven Design (DDD) | Ports and adapters, rich domain model, local domain events | Planned |
+| v3.0.0 | Event-driven microservices | Apache Kafka, transactional outbox, asynchronous messaging | Planned |
+
+In **v2.0.0**, the `TroubleTicket` aggregate will enforce business rules and
+record domain events in plain Java. A Spring adapter will publish those events
+locally through `ApplicationEventPublisher`.
+
+In **v3.0.0**, the application will store integration events in PostgreSQL in
+the same transaction as the ticket changes. A relay will publish them to Kafka
+for a separate notification service to consume.
+
 ## Build and tests
 
 GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on pushes to `main`
