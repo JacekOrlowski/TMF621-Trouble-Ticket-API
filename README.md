@@ -139,7 +139,7 @@ The `microservices/trouble-ticket-api` parent builds four modules.
 
 | Module | Current responsibility |
 | --- | --- |
-| `trouble-ticket-domain` | Domain types, starting with `TicketStatus`. Depends only on Java 21. |
+| `trouble-ticket-domain` | Ticket and note identities, value objects and restoration of ticket state from status history and notes. Depends only on Java 21 at runtime. |
 | `trouble-ticket-application` | Application types, starting with the ticket lookup exception. Depends only on the domain module. |
 | `trouble-ticket-adapters` | REST, OpenAPI generation, JPA, MapStruct and the existing Spring service. |
 | `trouble-ticket-boot` | Spring Boot entry point, runtime configuration and integration tests. |
