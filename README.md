@@ -127,9 +127,10 @@ identify project milestones. The reference specification remains TMF621 v5.0.1.
 
 The **v2.0.0** `TroubleTicket` aggregate now handles creation, closure and
 note addition in plain Java. Closing a ticket twice preserves the original
-reason and timestamps. Notes remain available after closure. The next step
-is to record domain events for a Spring adapter to publish locally through
-`ApplicationEventPublisher`.
+reason and timestamps. Notes remain available after closure. The aggregate
+records `TroubleTicketCreated`, `TroubleTicketClosed` and `TroubleTicketNoteAdded`
+in memory. Restoring a ticket from storage produces no events. A future Spring
+adapter will publish the events locally through `ApplicationEventPublisher`.
 
 In **v3.0.0**, the application will store integration events in PostgreSQL in
 the same transaction as the ticket changes. A relay will publish them to Kafka
