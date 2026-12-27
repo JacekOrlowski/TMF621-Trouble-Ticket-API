@@ -6,6 +6,7 @@ import tmf621.ticket.domain.valueobject.TicketDetails;
 import tmf621.ticket.domain.valueobject.TroubleTicketId;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -14,7 +15,7 @@ public final class TroubleTicket {
     private final TroubleTicketId id;
     private final TenantId tenantId;
     private final TicketDetails details;
-    private final Instant lastUpdate;
+    private Instant lastUpdate;
     private final List<StatusChange> statusChangeHistory;
     private final List<Note> notes;
 
@@ -24,10 +25,15 @@ public final class TroubleTicket {
         this.tenantId = Objects.requireNonNull(tenantId, "tenantId");
         this.details = Objects.requireNonNull(details, "details");
         this.lastUpdate = Objects.requireNonNull(lastUpdate, "lastUpdate");
-        this.statusChangeHistory = List.copyOf(history);
-        this.notes = List.copyOf(notes);
+        this.statusChangeHistory = new ArrayList<>(history);
+        this.notes = new ArrayList<>(notes);
         validateHistory();
         validateNotes();
+    }
+
+    public static TroubleTicket create(TenantId tenantId, TicketDetails details, Instant now) {
+        StatusChange initial = new StatusChange(TicketStatus.ACKNOWLEDGED, now, null);
+        return new TroubleTicket(TroubleTicketId.generate(), tenantId, details, now, List.of(initial), List.of());
     }
 
     // Restore existing state without replaying business operations.
@@ -39,6 +45,31 @@ public final class TroubleTicket {
             throw new IllegalArgumentException("Ticket state does not match status history");
         }
         return ticket;
+    }
+
+    /** Returns false when the ticket was already closed and no write is needed. */
+    public boolean close(String reason, Instant now) {
+        if (status() == TicketStatus.CLOSED) {
+            return false;
+        }
+        validateUpdateTime(now);
+        statusChangeHistory.add(new StatusChange(TicketStatus.CLOSED, now, reason));
+        lastUpdate = now;
+        return true;
+    }
+
+    public Note addNote(String author, String text, Instant now) {
+        validateUpdateTime(now);
+        Note note = new Note(NoteId.generate(), author, text, now);
+        notes.add(note);
+        lastUpdate = now;
+        return note;
+    }
+
+    private void validateUpdateTime(Instant now) {
+        if (Objects.requireNonNull(now, "now").isBefore(lastUpdate)) {
+            throw new IllegalArgumentException("Update time cannot precede the last update");
+        }
     }
 
     private void validateHistory() {
@@ -91,11 +122,11 @@ public final class TroubleTicket {
     }
 
     public List<StatusChange> statusChangeHistory() {
-        return statusChangeHistory;
+        return List.copyOf(statusChangeHistory);
     }
 
     public List<Note> notes() {
-        return notes;
+        return List.copyOf(notes);
     }
 
     @Override
