@@ -143,13 +143,14 @@ The `microservices/trouble-ticket-api` parent builds four modules.
 | Module | Current responsibility |
 | --- | --- |
 | `trouble-ticket-domain` | Ticket lifecycle, notes, value objects and restoration of saved state. Depends only on Java 21 at runtime. |
-| `trouble-ticket-application` | Application types, starting with the ticket lookup exception. Depends only on the domain module. |
+| `trouble-ticket-application` | Five use case ports, command and query services, immutable results, repository and event publisher ports. Depends only on the domain module at runtime. |
 | `trouble-ticket-adapters` | REST, OpenAPI generation, JPA, MapStruct and the existing Spring service. |
 | `trouble-ticket-boot` | Spring Boot entry point, runtime configuration and integration tests. |
 
 During migration the existing service stays in the adapters module because it
-uses generated DTOs and JPA entities directly. The new use cases will live in
-the application module.
+uses generated DTOs and JPA entities directly. The new use cases run in unit
+tests with an in-memory repository and a recording event publisher. The REST
+controller still uses the existing service until the adapters are migrated.
 
 ## Build and tests
 
