@@ -1,13 +1,13 @@
-package tmf621.api.repository;
+package tmf621.ticket.adapter.out.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tmf621.api.persistence.TroubleTicketEntity;
+import tmf621.ticket.adapter.out.persistence.entity.TroubleTicketEntity;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TroubleTicketRepository extends JpaRepository<TroubleTicketEntity, UUID> {
+interface TroubleTicketJpaRepository extends JpaRepository<TroubleTicketEntity, UUID> {
     Optional<TroubleTicketEntity> findByIdAndTenantId(UUID id, String tenantId);
 
     List<TroubleTicketEntity> findAllByTenantIdOrderByCreationDateDesc(String tenantId);

@@ -1,4 +1,4 @@
-package tmf621.api.persistence;
+package tmf621.ticket.adapter.out.persistence.entity;
 
 import jakarta.persistence.*;
 import tmf621.ticket.domain.model.TicketStatus;
@@ -12,11 +12,10 @@ import java.util.UUID;
 @Table(name = "trouble_ticket", indexes = @Index(columnList = "tenant_id, creation_date"))
 public class TroubleTicketEntity {
     @Id
-    @GeneratedValue
     private UUID id;
 
     @Version
-    private long version;
+    private Long version;
 
     @Column(name = "tenant_id", nullable = false, updatable = false)
     private String tenantId;
@@ -69,11 +68,15 @@ public class TroubleTicketEntity {
     @OrderColumn(name = "position_index")
     private List<NoteEntity> note = new ArrayList<>();
 
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
     public UUID getId() {
         return id;
     }
 
-    public long getVersion() {
+    public Long getVersion() {
         return version;
     }
 

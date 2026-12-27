@@ -1,4 +1,4 @@
-package tmf621.api.web;
+package tmf621.ticket.adapter.in.rest;
 
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
