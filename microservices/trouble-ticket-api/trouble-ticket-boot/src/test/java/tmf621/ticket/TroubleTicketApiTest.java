@@ -1,4 +1,4 @@
-package tmf621.api;
+package tmf621.ticket;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6,12 +6,14 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
@@ -19,6 +21,16 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
+
+import tmf621.ticket.adapter.out.event.spring.TroubleTicketEventListener;
+import tmf621.ticket.application.command.CloseTroubleTicketCommand;
+import tmf621.ticket.application.port.in.CloseTroubleTicketUseCase;
+import tmf621.ticket.domain.event.DomainEvent;
+import tmf621.ticket.domain.event.TroubleTicketClosed;
+import tmf621.ticket.domain.event.TroubleTicketCreated;
+import tmf621.ticket.domain.event.TroubleTicketNoteAdded;
+import tmf621.ticket.domain.valueobject.TenantId;
+import tmf621.ticket.domain.valueobject.TroubleTicketId;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -29,6 +41,10 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -74,6 +90,8 @@ class TroubleTicketApiTest {
     @Autowired ObjectMapper json;
     @Autowired JdbcTemplate jdbc;
     @Autowired TransactionTemplate transactions;
+    @Autowired CloseTroubleTicketUseCase closeUseCase;
+    @MockitoSpyBean TroubleTicketEventListener listener;
 
     private RequestPostProcessor client(String tenant) {
         return jwt().jwt(token -> token.subject("ticket-client").claim("tenant_id", tenant)
@@ -266,6 +284,81 @@ class TroubleTicketApiTest {
     }
 
     @Test
+    void committedChangesReachListenerExactlyOnceWithDomainIds() throws Exception {
+        String path = createTicket("events");
+        UUID id = UUID.fromString(path.substring(PATH.length() + 1));
+        var response = mvc.perform(addNote(path).with(client("events")))
+                .andExpect(status().isCreated()).andReturn().getResponse();
+        UUID noteId = UUID.fromString(json.readTree(response.getContentAsString()).get("id").asText());
+        mvc.perform(close(path).with(client("events"))).andExpect(status().isOk());
+        Long version = versionOf(id);
+        mvc.perform(close(path).with(client("events"))).andExpect(status().isOk());
+        retrieve(path, "events");
+        assertThat(versionOf(id)).isEqualTo(version);
+
+        var captured = ArgumentCaptor.forClass(DomainEvent.class);
+        verify(listener, times(3)).handle(captured.capture());
+        var events = captured.getAllValues();
+        assertThat(events).extracting(Object::getClass)
+                .containsExactly(TroubleTicketCreated.class, TroubleTicketNoteAdded.class, TroubleTicketClosed.class);
+        var created = (TroubleTicketCreated) events.getFirst();
+        assertThat(created.ticketId().value()).isEqualTo(id);
+        assertThat(created.tenantId().value()).isEqualTo("events");
+        assertThat(((TroubleTicketNoteAdded) events.get(1)).noteId().value()).isEqualTo(noteId);
+        assertThat(((TroubleTicketClosed) events.getLast()).reason()).isEqualTo("Restored");
+    }
+
+    private Long versionOf(UUID id) {
+        return jdbc.queryForObject("select version from trouble_ticket where id = ?", Long.class, id);
+    }
+
+    @Test
+    void rollbackDiscardsClosureAndSkipsAfterCommitListener() throws Exception {
+        String path = createTicket("rollback");
+        var id = new TroubleTicketId(UUID.fromString(path.substring(PATH.length() + 1)));
+        JsonNode before = retrieve(path, "rollback");
+        transactions.executeWithoutResult(transaction -> {
+            var result = closeUseCase.close(new CloseTroubleTicketCommand(new TenantId("rollback"), id, "Test"));
+            assertThat(result.statusChangeReason()).isEqualTo("Test");
+            verify(listener, times(1)).handle(any());
+            transaction.setRollbackOnly();
+        });
+
+        assertThat(retrieve(path, "rollback")).isEqualTo(before);
+        verify(listener, times(1)).handle(any());
+    }
+
+    @Test
+    void readsAndUpdatesExistingLayeredArchitectureDataWithoutReplayingCreation() throws Exception {
+        UUID id = UUID.randomUUID();
+        UUID noteId = UUID.randomUUID();
+        jdbc.update("""
+                insert into trouble_ticket
+                    (id, version, tenant_id, description, severity, ticket_type, status, creation_date, last_update)
+                values (?, 7, 'legacy', 'Outage', 'Major', 'Incident', 'ACKNOWLEDGED',
+                        '2025-01-01 10:00:00+00', '2025-01-01 10:01:00+00')
+                """, id);
+        jdbc.update("""
+                insert into ticket_status_history (ticket_id, position_index, status, status_change_date)
+                values (?, 0, 'ACKNOWLEDGED', '2025-01-01 10:00:00+00')
+                """, id);
+        jdbc.update("""
+                insert into ticket_note (ticket_id, position_index, id, author, text, created_at)
+                values (?, 0, ?, 'agent', 'Checking', '2025-01-01 10:01:00+00')
+                """, id, noteId);
+
+        String path = PATH + "/" + id;
+        JsonNode original = retrieve(path, "legacy");
+        assertThat(original.at("/note/0/id").asText()).isEqualTo(noteId.toString());
+        verifyNoInteractions(listener);
+        mvc.perform(close(path).with(client("legacy"))).andExpect(status().isOk());
+        JsonNode updated = retrieve(path, "legacy");
+        assertThat(updated.get("note")).isEqualTo(original.get("note"));
+        assertThat(updated.at("/statusChangeHistory/1/status").asText()).isEqualTo("closed");
+        assertThat(versionOf(id)).isEqualTo(8L);
+    }
+
+    @Test
     void concurrentUpdateReturnsConflictAndRollsBackClosure() throws Exception {
         String ticket = createTicket("conflict");
         UUID id = UUID.fromString(ticket.substring(PATH.length() + 1));
@@ -287,6 +380,7 @@ class TroubleTicketApiTest {
             });
             result.get(15, TimeUnit.SECONDS).andExpect(status().isConflict());
         }
+        verify(listener, times(1)).handle(any());
         JsonNode current = retrieve(ticket, "conflict");
         assertThat(current.get("name").asText()).isEqualTo("Winner");
         assertThat(current.get("status").asText()).isEqualTo("acknowledged");

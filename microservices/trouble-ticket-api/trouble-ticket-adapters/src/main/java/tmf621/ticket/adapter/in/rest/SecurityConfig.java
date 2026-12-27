@@ -1,4 +1,4 @@
-package tmf621.api.web;
+package tmf621.ticket.adapter.in.rest;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

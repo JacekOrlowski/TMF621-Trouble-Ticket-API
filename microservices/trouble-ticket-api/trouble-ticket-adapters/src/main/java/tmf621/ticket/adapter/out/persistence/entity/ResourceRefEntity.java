@@ -1,4 +1,4 @@
-package tmf621.api.persistence;
+package tmf621.ticket.adapter.out.persistence.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

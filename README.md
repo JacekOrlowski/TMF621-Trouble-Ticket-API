@@ -86,14 +86,20 @@ flowchart TD
     subgraph API["Trouble Ticket API :8080"]
         Security["Spring Security"]
         Controller["TroubleTicketController"]
-        Service["TroubleTicketService"]
-        Mapper["TroubleTicketMapper (MapStruct)"]
-        Repository["TroubleTicketRepository (Spring Data JPA)"]
+        Transactions["Input ports · Transactional decorators"]
+        Services["Command and query services"]
+        Aggregate["TroubleTicket aggregate"]
+        Repository["JPA persistence adapter"]
+        Publisher["Spring event publisher"]
+        Listener["After-commit listener"]
 
         Security -->|Validate JWT and check scopes| Controller
-        Controller -->|Pass tenant_id and request data| Service
-        Service -->|Map DTOs and entities| Mapper
-        Service -->|Read and write tenant data| Repository
+        Controller -->|Commands and queries| Transactions
+        Transactions --> Services
+        Services --> Aggregate
+        Services -->|TroubleTicketRepository| Repository
+        Services -->|DomainEventPublisher| Publisher
+        Publisher -.->|After transaction commit| Listener
     end
 
     DB[("PostgreSQL 16 :5432")]
@@ -107,11 +113,14 @@ flowchart TD
 In the Swagger UI workflow, obtain a token with curl and paste it into **Authorize**.
 Spring Security verifies the token locally using the authorization server's public keys.
 
-The controller implements a generated Spring interface with Bean Validation.
-The service owns transactions and status changes. MapStruct maps generated DTOs
-to JPA entities and embedded values. Spring Data JPA queries include the tenant.
-Ordered collections preserve note and status history. Optimistic locking detects
-concurrent edits and returns 409. Hibernate updates the local demo schema on startup.
+The REST adapter implements the generated OpenAPI interface. It maps validated
+requests and JWT claims to commands and queries. The boot module registers two
+transactional decorators as the implementations of the five input ports.
+Each command runs in one transaction. Queries use read-only transactions.
+
+The JPA adapter restores the aggregate from tenant-scoped queries and updates
+managed entities, preserving optimistic locking and ordered collections.
+A concurrent edit returns HTTP 409. Hibernate updates the local demo schema on startup.
 
 ## Architecture Evolution
 
@@ -129,8 +138,10 @@ The **v2.0.0** `TroubleTicket` aggregate now handles creation, closure and
 note addition in plain Java. Closing a ticket twice preserves the original
 reason and timestamps. Notes remain available after closure. The aggregate
 records `TroubleTicketCreated`, `TroubleTicketClosed` and `TroubleTicketNoteAdded`
-in memory. Restoring a ticket from storage produces no events. A future Spring
-adapter will publish the events locally through `ApplicationEventPublisher`.
+in memory. Restoring a ticket from storage produces no events. The Spring
+adapter passes events to `ApplicationEventPublisher` within the transaction.
+The listener logs only the event type and ID after commit. Delivery is local
+and has no durable retry mechanism.
 
 In **v3.0.0**, the application will store integration events in PostgreSQL in
 the same transaction as the ticket changes. A relay will publish them to Kafka
@@ -144,13 +155,8 @@ The `microservices/trouble-ticket-api` parent builds four modules.
 | --- | --- |
 | `trouble-ticket-domain` | Ticket lifecycle, notes, value objects and restoration of saved state. Depends only on Java 21 at runtime. |
 | `trouble-ticket-application` | Five use case ports, command and query services, immutable results, repository and event publisher ports. Depends only on the domain module at runtime. |
-| `trouble-ticket-adapters` | REST, OpenAPI generation, JPA, MapStruct and the existing Spring service. |
-| `trouble-ticket-boot` | Spring Boot entry point, runtime configuration and integration tests. |
-
-During migration the existing service stays in the adapters module because it
-uses generated DTOs and JPA entities directly. The new use cases run in unit
-tests with an in-memory repository and a recording event publisher. The REST
-controller still uses the existing service until the adapters are migrated.
+| `trouble-ticket-adapters` | Inbound REST adapter, OpenAPI generation, MapStruct, outbound JPA and Spring event adapters. |
+| `trouble-ticket-boot` | Composition root, transactional decorators, runtime configuration and integration tests. |
 
 ## Build and tests
 

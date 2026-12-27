@@ -1,4 +1,4 @@
-package tmf621.api.persistence;
+package tmf621.ticket.adapter.out.persistence.entity;
 
 import jakarta.persistence.*;
 import tmf621.ticket.domain.model.TicketStatus;
