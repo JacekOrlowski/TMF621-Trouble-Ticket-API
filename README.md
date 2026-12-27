@@ -125,9 +125,11 @@ identify project milestones. The reference specification remains TMF621 v5.0.1.
 | v2.0.0 | Hexagonal architecture with Domain-Driven Design (DDD) | Ports and adapters, rich domain model, local domain events | In progress |
 | v3.0.0 | Event-driven microservices | Apache Kafka, transactional outbox, asynchronous messaging | Planned |
 
-In **v2.0.0**, the `TroubleTicket` aggregate will enforce business rules and
-record domain events in plain Java. A Spring adapter will publish those events
-locally through `ApplicationEventPublisher`.
+The **v2.0.0** `TroubleTicket` aggregate now handles creation, closure and
+note addition in plain Java. Closing a ticket twice preserves the original
+reason and timestamps. Notes remain available after closure. The next step
+is to record domain events for a Spring adapter to publish locally through
+`ApplicationEventPublisher`.
 
 In **v3.0.0**, the application will store integration events in PostgreSQL in
 the same transaction as the ticket changes. A relay will publish them to Kafka
@@ -139,7 +141,7 @@ The `microservices/trouble-ticket-api` parent builds four modules.
 
 | Module | Current responsibility |
 | --- | --- |
-| `trouble-ticket-domain` | Ticket and note identities, value objects and restoration of ticket state from status history and notes. Depends only on Java 21 at runtime. |
+| `trouble-ticket-domain` | Ticket lifecycle, notes, value objects and restoration of saved state. Depends only on Java 21 at runtime. |
 | `trouble-ticket-application` | Application types, starting with the ticket lookup exception. Depends only on the domain module. |
 | `trouble-ticket-adapters` | REST, OpenAPI generation, JPA, MapStruct and the existing Spring service. |
 | `trouble-ticket-boot` | Spring Boot entry point, runtime configuration and integration tests. |
