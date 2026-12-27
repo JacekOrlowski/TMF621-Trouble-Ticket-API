@@ -1,5 +1,9 @@
 package tmf621.ticket.domain.model;
 
+import tmf621.ticket.domain.event.DomainEvent;
+import tmf621.ticket.domain.event.TroubleTicketClosed;
+import tmf621.ticket.domain.event.TroubleTicketCreated;
+import tmf621.ticket.domain.event.TroubleTicketNoteAdded;
 import tmf621.ticket.domain.valueobject.NoteId;
 import tmf621.ticket.domain.valueobject.TenantId;
 import tmf621.ticket.domain.valueobject.TicketDetails;
@@ -10,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 public final class TroubleTicket {
     private final TroubleTicketId id;
@@ -18,6 +23,7 @@ public final class TroubleTicket {
     private Instant lastUpdate;
     private final List<StatusChange> statusChangeHistory;
     private final List<Note> notes;
+    private final List<DomainEvent> domainEvents = new ArrayList<>();
 
     private TroubleTicket(TroubleTicketId id, TenantId tenantId, TicketDetails details,
                           Instant lastUpdate, List<StatusChange> history, List<Note> notes) {
@@ -33,7 +39,10 @@ public final class TroubleTicket {
 
     public static TroubleTicket create(TenantId tenantId, TicketDetails details, Instant now) {
         StatusChange initial = new StatusChange(TicketStatus.ACKNOWLEDGED, now, null);
-        return new TroubleTicket(TroubleTicketId.generate(), tenantId, details, now, List.of(initial), List.of());
+        TroubleTicketId id = TroubleTicketId.generate();
+        TroubleTicket ticket = new TroubleTicket(id, tenantId, details, now, List.of(initial), List.of());
+        ticket.domainEvents.add(new TroubleTicketCreated(UUID.randomUUID(), id, tenantId, now));
+        return ticket;
     }
 
     // Restore existing state without replaying business operations.
@@ -55,6 +64,7 @@ public final class TroubleTicket {
         validateUpdateTime(now);
         statusChangeHistory.add(new StatusChange(TicketStatus.CLOSED, now, reason));
         lastUpdate = now;
+        domainEvents.add(new TroubleTicketClosed(UUID.randomUUID(), id, tenantId, reason, now));
         return true;
     }
 
@@ -63,7 +73,16 @@ public final class TroubleTicket {
         Note note = new Note(NoteId.generate(), author, text, now);
         notes.add(note);
         lastUpdate = now;
+        domainEvents.add(new TroubleTicketNoteAdded(UUID.randomUUID(), id, tenantId, note.id(), now));
         return note;
+    }
+
+    public List<DomainEvent> domainEvents() {
+        return List.copyOf(domainEvents);
+    }
+
+    public void clearDomainEvents() {
+        domainEvents.clear();
     }
 
     private void validateUpdateTime(Instant now) {
