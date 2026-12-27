@@ -1,6 +1,7 @@
 package tmf621.api.persistence;
 
 import jakarta.persistence.*;
+import tmf621.ticket.domain.model.TicketStatus;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;

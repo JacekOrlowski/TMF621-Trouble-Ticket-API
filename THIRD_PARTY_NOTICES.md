@@ -4,11 +4,11 @@ The following files are distributed under the [Apache License, Version 2.0](LICE
 
 ## TM Forum TMF621 Trouble Ticket API v5.0.1
 
-The [reference specification](microservices/trouble-ticket-api/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml)
+The [reference specification](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml)
 is an unchanged copy of the [TM Forum OpenAPI document](https://github.com/tmforum-apis/TMF621_TroubleTicket/blob/main/TMF621-Trouble_Ticket-v5.0.1.oas.yaml).
 See the [TM Forum repository license](https://github.com/tmforum-apis/TMF621_TroubleTicket/blob/main/LICENSE).
 
-The separate [application contract](microservices/trouble-ticket-api/src/main/resources/static/openapi/trouble-ticket.yaml)
+The separate [application contract](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/static/openapi/trouble-ticket.yaml)
 adapts the TMF621 schemas and operations for this project. It narrows PATCH to
 ticket closure and adds a dedicated POST endpoint for notes.
 
