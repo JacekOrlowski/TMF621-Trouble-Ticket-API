@@ -9,4 +9,12 @@
 
     <artifactId>trouble-ticket-domain</artifactId>
     <name>TMF621 Trouble Ticket Domain</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>
