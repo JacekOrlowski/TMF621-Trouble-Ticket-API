@@ -164,6 +164,11 @@ GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on pushes to `ma
 and pull requests targeting `main`. It builds both services with Java 21 and runs
 the integration tests against a temporary PostgreSQL 16 instance managed by Testcontainers.
 
+ArchUnit tests in `trouble-ticket-boot` check production classes across all four
+ticket modules. The domain can use only its own types and `java.*`. The application
+can also use domain types. Inbound and outbound adapters must remain independent
+of each other. The generated OpenAPI interfaces and models belong to the inbound side.
+
 Open `TMF621-Trouble-Ticket-API/pom.xml` as a project in IntelliJ IDEA. Set `JAVA_HOME` to JDK 21 and start
 Docker for the PostgreSQL Testcontainers tests. Run the Maven wrapper from the root.
 
