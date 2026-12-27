@@ -3,5 +3,8 @@
 !microservices/
 microservices/*/*
 !microservices/*/pom.xml
-!microservices/*/src/
+!microservices/auth-server/src/
+!microservices/trouble-ticket-api/trouble-ticket-*/pom.xml
+!microservices/trouble-ticket-api/trouble-ticket-*/src/
+**/target/
 **/.DS_Store

@@ -1,4 +1,4 @@
-package tmf621.api.persistence;
+package tmf621.ticket.domain.model;
 
 public enum TicketStatus {
     ACKNOWLEDGED, CLOSED

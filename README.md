@@ -8,8 +8,8 @@
 
 A tenant-scoped trouble ticket service built with Java 21, Spring Boot 3.5,
 PostgreSQL 16 and OAuth2 client credentials. It implements a **subset** of
-[TMF621 v5.0.1](microservices/trouble-ticket-api/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml).
-The [application contract](microservices/trouble-ticket-api/src/main/resources/static/openapi/trouble-ticket.yaml)
+[TMF621 v5.0.1](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml).
+The [application contract](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/static/openapi/trouble-ticket.yaml)
 drives both OpenAPI Generator and Swagger UI.
 
 ## Try it locally
@@ -122,7 +122,7 @@ identify project milestones. The reference specification remains TMF621 v5.0.1.
 | Version | Architecture | Key concepts | Status |
 | --- | --- | --- | --- |
 | v1.0.0 | Layered architecture | Anemic domain model, business logic in services, JPA persistence | Completed |
-| v2.0.0 | Hexagonal architecture with Domain-Driven Design (DDD) | Ports and adapters, rich domain model, local domain events | Planned |
+| v2.0.0 | Hexagonal architecture with Domain-Driven Design (DDD) | Ports and adapters, rich domain model, local domain events | In progress |
 | v3.0.0 | Event-driven microservices | Apache Kafka, transactional outbox, asynchronous messaging | Planned |
 
 In **v2.0.0**, the `TroubleTicket` aggregate will enforce business rules and
@@ -132,6 +132,21 @@ locally through `ApplicationEventPublisher`.
 In **v3.0.0**, the application will store integration events in PostgreSQL in
 the same transaction as the ticket changes. A relay will publish them to Kafka
 for a separate notification service to consume.
+
+## Maven modules
+
+The `microservices/trouble-ticket-api` parent builds four modules.
+
+| Module | Current responsibility |
+| --- | --- |
+| `trouble-ticket-domain` | Domain types, starting with `TicketStatus`. Depends only on Java 21. |
+| `trouble-ticket-application` | Application types, starting with the ticket lookup exception. Depends only on the domain module. |
+| `trouble-ticket-adapters` | REST, OpenAPI generation, JPA, MapStruct and the existing Spring service. |
+| `trouble-ticket-boot` | Spring Boot entry point, runtime configuration and integration tests. |
+
+During migration the existing service stays in the adapters module because it
+uses generated DTOs and JPA entities directly. The new use cases will live in
+the application module.
 
 ## Build and tests
 
@@ -146,9 +161,10 @@ Docker for the PostgreSQL Testcontainers tests. Run the Maven wrapper from the r
 ./mvnw clean verify
 ```
 
-On Windows use `mvnw.cmd clean verify`. To build one module add
-`-pl microservices/trouble-ticket-api -am` or `-pl microservices/auth-server -am`.
-Each module writes an executable Spring Boot JAR to its own `target/` directory.
+On Windows use `mvnw.cmd clean verify`. To build one service and its dependencies,
+add `-pl :trouble-ticket-boot -am` or `-pl :auth-server -am`. The executable
+JARs are written to `microservices/trouble-ticket-api/trouble-ticket-boot/target/`
+and `microservices/auth-server/target/`, respectively.
 
 ## License
 

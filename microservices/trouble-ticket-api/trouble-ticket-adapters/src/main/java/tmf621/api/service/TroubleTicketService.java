@@ -8,6 +8,8 @@ import tmf621.api.model.TroubleTicket;
 import tmf621.api.model.TroubleTicketCreate;
 import tmf621.api.persistence.*;
 import tmf621.api.repository.TroubleTicketRepository;
+import tmf621.ticket.application.exception.TroubleTicketNotFoundException;
+import tmf621.ticket.domain.model.TicketStatus;
 
 import java.net.URI;
 import java.time.OffsetDateTime;

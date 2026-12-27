@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import tmf621.api.service.TroubleTicketNotFoundException;
+import tmf621.ticket.application.exception.TroubleTicketNotFoundException;
 
 @RestControllerAdvice
 class ApiExceptionHandler {
