@@ -41,6 +41,16 @@ class TroubleTicketTest {
     }
 
     @Test
+    void legacyWhitespaceIsNotAllowedForNewTicketsOrNotes() {
+        var details = new TicketDetails(null, null, new TicketDescription("\u2003"),
+                "Major", "Incident", null, List.of(), List.of(), List.of());
+        assertThrows(IllegalArgumentException.class, () -> TroubleTicket.create(TENANT, details, CREATED));
+        var ticket = TroubleTicket.create(TENANT, DETAILS, CREATED);
+        assertThrows(IllegalArgumentException.class, () -> ticket.addNote("agent", "\u2003", UPDATED));
+        assertTrue(ticket.notes().isEmpty());
+    }
+
+    @Test
     void creationRequiresTenantDetailsAndTime() {
         assertThrows(NullPointerException.class, () -> TroubleTicket.create(null, DETAILS, CREATED));
         assertThrows(NullPointerException.class, () -> TroubleTicket.create(TENANT, null, CREATED));

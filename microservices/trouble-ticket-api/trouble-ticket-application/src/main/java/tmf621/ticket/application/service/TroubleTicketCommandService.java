@@ -1,5 +1,7 @@
 package tmf621.ticket.application.service;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tmf621.ticket.application.command.AddTroubleTicketNoteCommand;
 import tmf621.ticket.application.command.CloseTroubleTicketCommand;
 import tmf621.ticket.application.command.CreateTroubleTicketCommand;
@@ -18,7 +20,9 @@ import tmf621.ticket.domain.valueobject.TroubleTicketId;
 
 import java.time.Clock;
 
-public final class TroubleTicketCommandService implements CreateTroubleTicketUseCase,
+@Service
+@Transactional
+public class TroubleTicketCommandService implements CreateTroubleTicketUseCase,
         CloseTroubleTicketUseCase, AddTroubleTicketNoteUseCase {
 
     private final TroubleTicketRepository repository;

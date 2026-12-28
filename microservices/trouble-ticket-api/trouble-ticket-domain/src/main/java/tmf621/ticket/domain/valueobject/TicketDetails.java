@@ -16,10 +16,10 @@ public record TicketDetails(
 ) {
     public TicketDetails {
         Objects.requireNonNull(description, "description");
-        if (severity == null || severity.isBlank()) {
+        if (severity == null || severity.matches("\\s*")) {
             throw new IllegalArgumentException("Severity is required");
         }
-        if (ticketType == null || ticketType.isBlank()) {
+        if (ticketType == null || ticketType.matches("\\s*")) {
             throw new IllegalArgumentException("Ticket type is required");
         }
         externalIdentifiers = List.copyOf(externalIdentifiers);
