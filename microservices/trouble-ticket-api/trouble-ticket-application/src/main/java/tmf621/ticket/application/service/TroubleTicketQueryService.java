@@ -1,5 +1,7 @@
 package tmf621.ticket.application.service;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tmf621.ticket.application.exception.TroubleTicketNotFoundException;
 import tmf621.ticket.application.port.in.GetTroubleTicketUseCase;
 import tmf621.ticket.application.port.in.ListTroubleTicketsUseCase;
@@ -10,7 +12,9 @@ import tmf621.ticket.application.result.TroubleTicketResult;
 
 import java.util.List;
 
-public final class TroubleTicketQueryService implements GetTroubleTicketUseCase, ListTroubleTicketsUseCase {
+@Service
+@Transactional(readOnly = true)
+public class TroubleTicketQueryService implements GetTroubleTicketUseCase, ListTroubleTicketsUseCase {
     private final TroubleTicketRepository repository;
 
     public TroubleTicketQueryService(TroubleTicketRepository repository) {

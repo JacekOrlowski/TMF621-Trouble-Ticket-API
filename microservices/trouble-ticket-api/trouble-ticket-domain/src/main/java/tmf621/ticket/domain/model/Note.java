@@ -14,7 +14,7 @@ public final class Note {
     public Note(NoteId id, String author, String text, Instant date) {
         this.id = Objects.requireNonNull(id, "id");
         this.author = author;
-        if (text == null || text.isBlank()) {
+        if (text == null || text.matches("\\s*")) {
             throw new IllegalArgumentException("Note text is required");
         }
         this.text = text;

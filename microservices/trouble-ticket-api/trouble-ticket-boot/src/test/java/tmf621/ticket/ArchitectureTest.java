@@ -1,10 +1,17 @@
 package tmf621.ticket;
 
+import com.tngtech.archunit.core.domain.Dependency;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import org.junit.jupiter.api.Test;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
+import static com.tngtech.archunit.base.DescribedPredicate.describe;
+import static com.tngtech.archunit.lang.conditions.ArchConditions.onlyHaveDependenciesInAnyPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
@@ -27,10 +34,30 @@ class ArchitectureTest {
     }
 
     @Test
-    void applicationDependsOnlyOnItselfDomainAndJava() {
+    void applicationRestrictsSpringToServiceAndTransactionAnnotations() {
         classes().that().resideInAPackage(APPLICATION)
-                .should().onlyDependOnClassesThat().resideInAnyPackage(APPLICATION, DOMAIN, "java..")
+                .should(onlyHaveDependenciesInAnyPackage(APPLICATION, DOMAIN, "java..")
+                        .ignoreDependency(describe("@Service and @Transactional on application services",
+                                ArchitectureTest::isAllowedServiceAnnotation)))
                 .check(productionClasses);
+    }
+
+    private static boolean isAllowedServiceAnnotation(Dependency dependency) {
+        var origin = dependency.getOriginClass();
+        if (!origin.getPackageName().equals("tmf621.ticket.application.service")) {
+            return false;
+        }
+        var target = dependency.getTargetClass();
+        if (target.isEquivalentTo(Service.class)) {
+            return origin.isAnnotatedWith(Service.class);
+        }
+        if (!origin.isAnnotatedWith(Transactional.class)) {
+            return false;
+        }
+        // ArchUnit includes default enum values even when the annotation has no explicit arguments.
+        return target.isEquivalentTo(Transactional.class)
+                || (dependency.getDescription().contains(" has annotation member of type ")
+                && (target.isEquivalentTo(Isolation.class) || target.isEquivalentTo(Propagation.class)));
     }
 
     @Test

@@ -1,0 +1,539 @@
+<svg width="1532.0114" height="880.1487" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <clipPath id="clipPath1">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath2">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath3">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath4">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath5">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath6">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath7">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath8">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath9">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath10">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath11">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath12">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath13">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+        <clipPath id="clipPath14">
+            <path fill="#000000" stroke="none" d="M 0 0 L 11.5 0 L 11.5 14 L 0 14 Z"/>
+        </clipPath>
+    </defs>
+    <g>
+        <path fill="#ffffff" stroke="none" d="M 0 0 L 1532.0114 0 L 1532.0114 880.1486 L 0 880.1486 Z"/>
+        <g>
+            <g>
+                <g>
+                    <g id="merman-OUTBOUND">
+                        <path fill="#ffffde" stroke="#aaaa33" d="M 1026.0114 420 L 1513.5114 420 L 1513.5114 530 L 1026.0114 530 Z"/>
+                        <g transform="matrix(1 0 0 1 1213.946 420)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 111.630684 0 L 111.630684 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="55.815342" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Outbound Adapters</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-CORE">
+                        <path fill="#ffffde" stroke="#aaaa33" d="M 8 235 L 1006.01135 235 L 1006.01135 872.1487 L 8 872.1487 Z"/>
+                        <g transform="matrix(1 0 0 1 422.55396 235)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 168.90341 0 L 168.90341 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="84.451706" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Application Core</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-DOMAIN">
+                        <path fill="#ffffde" stroke="#aaaa33" d="M 28 598 L 654 598 L 654 847.1486 L 28 847.1486 Z"/>
+                        <g transform="matrix(1 0 0 1 302.05966 598)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 77.880684 0 L 77.880684 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="38.940342" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Domain Layer — Pure Java</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-APPLICATION">
+                        <path fill="#ffffde" stroke="#aaaa33" d="M 674 260 L 986.0113 260 L 986.0113 730.1487 L 674 730.1487 Z"/>
+                        <g transform="matrix(1 0 0 1 780.8466 260)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 98.318184 0 L 98.318184 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="49.159092" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Application Layer</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-INBOUND">
+                        <path fill="#ffffde" stroke="#aaaa33" d="M 1026.0114 118 L 1450.0114 118 L 1450.0114 370 L 1026.0114 370 Z"/>
+                        <g transform="matrix(1 0 0 1 1187.3352 118)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 101.35227 0 L 101.35227 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="50.676136" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Inbound Adapters</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g>
+                    <path id="merman-L_USECASE_INPUT_0" fill="none" stroke="#333333" stroke-dasharray="2 2" d="M 785 450 L 785 346"/>
+                    <g>
+                        <g clip-path="url(#clipPath1)" transform="matrix(0 -0.9130435 0.9130435 0 778.6087 346.5)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_USECASE_AGG_0" fill="none" stroke="#333333" stroke-dasharray="0 0 440.68286 4" d="M 767.627 496 L 762.9391 501.667 C 758.252 507.333 748.8759 518.667 744.188 530 C 739.50006 541.333 739.50006 552.667 739.50006 564 C 739.50006 575.333 739.50006 586.667 681.555 601.287 C 623.61 615.907 507.72 633.814 449.775 642.767 L 391.83 651.72"/>
+                    <g>
+                        <g clip-path="url(#clipPath2)" transform="matrix(-0.9023365 0.13941763 -0.13941763 -0.9023365 403.18277 656.43304)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_USECASE_OUTPUT_0" fill="none" stroke="#333333" stroke-dasharray="0 0 149.91647 4" d="M 788.818 496 L 789.84796 501.667 C 790.879 507.333 792.93896 518.667 793.97 530 C 795 541.333 795 552.667 795 564 C 795 575.333 795 586.667 800.582 599.325 C 806.164 611.983 817.3271 625.966 822.909 632.957 L 828.491 639.948"/>
+                    <g>
+                        <g clip-path="url(#clipPath3)" transform="matrix(0.56970197 0.7135041 -0.7135041 0.56970197 826.93396 627.75476)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_AGG_VO_0" fill="none" stroke="#333333" stroke-dasharray="0 0 138.50453 4" d="M 235.876 693.122 L 219.73 699.293 C 203.584 705.464 171.292 717.806 155.146 728.144 C 139 738.482 139 746.815 139 754.482 C 139 762.1489 139 769.149 139 772.649 L 139 776.149"/>
+                    <g>
+                        <g clip-path="url(#clipPath4)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 145.39131 765.649)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_AGG_EVENTS_0" fill="none" stroke="#333333" stroke-dasharray="0 0 80.80671 4" d="M 325.1 694.074 L 327.75 700.08704 C 330.4 706.09906 335.7 718.12396 338.35 728.303 C 341 738.482 341 746.815 341 754.482 C 341 762.1489 341 769.149 341 772.649 L 341 776.149"/>
+                    <g>
+                        <g clip-path="url(#clipPath5)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 347.3913 765.649)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_AGG_RULES_0" fill="none" stroke="#333333" stroke-dasharray="0 0 193.95506 4" d="M 387.876 685.801 L 413.73 693.19305 C 439.58405 700.58405 491.29196 715.36597 517.146 726.924 C 543 738.482 543 746.815 543 754.482 C 543 762.1489 543 769.149 543 772.649 L 543 776.149"/>
+                    <g>
+                        <g clip-path="url(#clipPath6)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 549.3913 765.649)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_CLIENT_REST_0" fill="none" stroke="#333333" stroke-dasharray="0 0 67 4" d="M 1147.011 68 L 1147.011 72.167 C 1147.011 76.333 1147.011 84.667 1147.011 93 C 1147.011 101.333 1147.011 109.667 1147.011 117.333 C 1147.011 125 1147.011 132 1147.011 135.5 L 1147.011 139"/>
+                    <g>
+                        <g clip-path="url(#clipPath7)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 1153.4023 128.5)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_REST_SECURITY_0" fill="none" stroke="#333333" stroke-dasharray="0 0 92.44969 4" d="M 1142.446 185 L 1141.54 189.167 C 1140.635 193.33301 1138.823 201.667 1137.917 210 C 1137.011 218.333 1137.011 226.667 1137.011 235 C 1137.011 243.333 1137.011 251.667 1137.011 259.333 C 1137.011 267 1137.011 274 1137.011 277.5 L 1137.011 281"/>
+                    <g>
+                        <g clip-path="url(#clipPath8)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 1143.4023 270.5)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_REST_RESTMAPPER_0" fill="none" stroke="#333333" stroke-dasharray="0 0 186.13742 4" d="M 1223.011 182.208 L 1242.345 186.84 C 1261.678 191.472 1300.345 200.736 1319.678 209.535 C 1339.011 218.333 1339.011 226.667 1339.011 235 C 1339.011 243.333 1339.011 251.667 1339.011 260.833 C 1339.011 270 1339.011 280 1339.011 285 L 1339.011 290"/>
+                    <g>
+                        <g clip-path="url(#clipPath9)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 1345.4023 279.5)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_REST_INPUT_0" fill="none" stroke="#333333" stroke-dasharray="0 0 294.7707 4" d="M 1117.109 185 L 1111.176 189.167 C 1105.243 193.33301 1093.377 201.667 1087.444 210 C 1081.511 218.333 1081.511 226.667 1081.511 235 C 1081.511 243.333 1081.511 251.667 1045.415 262.529 C 1009.319 273.391 937.126 286.782 901.029 293.478 L 864.933 300.173"/>
+                    <g>
+                        <g clip-path="url(#clipPath10)" transform="matrix(-0.89773214 0.16650932 -0.16650932 -0.89773214 876.4225 304.54227)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_JPA_OUTPUT_0" fill="none" stroke="#333333" stroke-dasharray="0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4" d="M 1117.648 505 L 1114.958 509.167 C 1112.269 513.333 1106.89 521.667 1061.908 531.5 C 1016.925 541.333 932.339 552.667 890.0461 564 C 847.753 575.333 847.753 586.667 847.753 599.179 C 847.753 611.691 847.753 625.383 847.753 632.229 L 847.753 639.074"/>
+                    <g>
+                        <g clip-path="url(#clipPath11)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 854.1443 628.574)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_SPRING_OUTPUT_0" fill="none" stroke="#333333" stroke-dasharray="0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4" d="M 1270.011 505 L 1260.428 509.167 C 1250.845 513.333 1231.678 521.667 1175.553 531.5 C 1119.427 541.333 1026.343 552.667 979.801 564 C 933.2589 575.333 933.2589 586.667 924.06396 599.438 C 914.87006 612.21 896.482 626.419 887.288 633.524 L 878.094 640.629"/>
+                    <g>
+                        <g clip-path="url(#clipPath12)" transform="matrix(-0.7224562 0.55830586 -0.55830586 -0.7224562 890.3103 639.2657)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_JPA_DB_0" fill="none" stroke="#333333" stroke-dasharray="0 0 135.41087 4" d="M 1197.557 505 L 1205.966 509.167 C 1214.375 513.333 1231.193 521.667 1239.602 531.5 C 1248.011 541.333 1248.011 552.667 1248.011 564 C 1248.011 575.333 1248.011 586.667 1248.011 595.833 C 1248.011 605 1248.011 612 1248.011 615.5 L 1248.011 619"/>
+                    <g>
+                        <g clip-path="url(#clipPath13)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 1254.4023 608.5)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                    <path id="merman-L_SPRING_LISTENER_0" fill="none" stroke="#333333" stroke-dasharray="0.5 4" stroke-linecap="round" stroke-width="1.5" d="M 1398.466 505 L 1406.723 509.167 C 1414.9808 513.333 1431.496 521.667 1439.754 531.5 C 1448.011 541.333 1448.011 552.667 1448.011 564 C 1448.011 575.333 1448.011 586.667 1448.011 597.679 C 1448.011 608.691 1448.011 619.383 1448.011 624.729 L 1448.011 630.074"/>
+                    <g font-family="Inter" font-size="12" text-anchor="middle" fill="#222222">
+                        <rect x="1386.011" y="546" width="124" height="36" fill="#ffffff"/>
+                        <text x="1448.011" y="559">domain events</text>
+                        <text x="1448.011" y="576">AFTER_COMMIT</text>
+                    </g>
+                    <g>
+                        <g clip-path="url(#clipPath14)" transform="matrix(-0.00000004 0.9130435 -0.9130435 -0.00000004 1454.4022 619.574)">
+                            <path fill="#333333" stroke="none" d="M 0 0 L 11.5 7 L 0 14 Z"/>
+                        </g>
+                    </g>
+                </g>
+                <g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g transform="matrix(1 0 0 1 785 393)">
+                        <g transform="matrix(1 0 0 1 -32.752842 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 65.505684 0 L 65.505684 18 L 0 18 Z"/>
+                                        </g>
+                                        <path fill="#ffffff" stroke="none" d="M 0 0 L 65.505684 0 L 65.505684 18 L 0 18 Z"/>
+                                        <text xml:space="preserve"><tspan x="32.752842" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">implements</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="matrix(1 0 0 1 847.75287 564)">
+                        <g transform="matrix(1 0 0 1 -32.752842 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 65.505684 0 L 65.505684 18 L 0 18 Z"/>
+                                        </g>
+                                        <path fill="#ffffff" stroke="none" d="M 0 0 L 65.505684 0 L 65.505684 18 L 0 18 Z"/>
+                                        <text xml:space="preserve"><tspan x="32.752842" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">implements</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="matrix(1 0 0 1 933.25854 564)">
+                        <g transform="matrix(1 0 0 1 -32.752842 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 65.505684 0 L 65.505684 18 L 0 18 Z"/>
+                                        </g>
+                                        <path fill="#ffffff" stroke="none" d="M 0 0 L 65.505684 0 L 65.505684 18 L 0 18 Z"/>
+                                        <text xml:space="preserve"><tspan x="32.752842" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">implements</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                    <g>
+                        <g/>
+                    </g>
+                </g>
+                <g>
+                    <g id="merman-flowchart-CLIENT-0" transform="matrix(1 0 0 1 1147.0114 38)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -30 L 76 -30 L 76 30 L -76 30 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -18)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 36 L 0 36 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">REST Client / </tspan></tspan></text>
+                                        <text xml:space="preserve"><tspan x="60" y="27" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Swagger UI</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-REST-1" transform="matrix(1 0 0 1 1147.0114 164)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">REST Controller</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-SECURITY-2" transform="matrix(1 0 0 1 1137.0114 315)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -30 L 76 -30 L 76 30 L -76 30 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -18)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 36 L 0 36 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Spring Security / </tspan></tspan></text>
+                                        <text xml:space="preserve"><tspan x="60" y="27" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">JWT</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-RESTMAPPER-3" transform="matrix(1 0 0 1 1339.0114 315)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">REST Mapper</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-INPUT-4" transform="matrix(1 0 0 1 785 315)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Input Ports</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-USECASE-5" transform="matrix(1 0 0 1 785 475)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Use Case Services</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-OUTPUT-6" transform="matrix(1 0 0 1 847.75287 664.07434)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Output Ports</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-AGG-7" transform="matrix(1 0 0 1 311.87643 664.07434)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -30 L 76 -30 L 76 30 L -76 30 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -18)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 36 L 0 36 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">TroubleTicket </tspan></tspan></text>
+                                        <text xml:space="preserve"><tspan x="60" y="27" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Aggregate</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-VO-8" transform="matrix(1 0 0 1 139 801.1487)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Value Objects</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-EVENTS-9" transform="matrix(1 0 0 1 341 801.1487)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Domain Events</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-RULES-10" transform="matrix(1 0 0 1 543 801.1487)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -21 L 76 -21 L 76 21 L -76 21 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -9)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Business Invariants</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-JPA-23" transform="matrix(1 0 0 1 1137.0114 475)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -30 L 76 -30 L 76 30 L -76 30 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -18)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 36 L 0 36 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">JPA Persistence </tspan></tspan></text>
+                                        <text xml:space="preserve"><tspan x="60" y="27" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Adapter</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-SPRING-24" transform="matrix(1 0 0 1 1339.0114 475)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -30 L 76 -30 L 76 30 L -76 30 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -18)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 36 L 0 36 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Spring Event </tspan></tspan></text>
+                                        <text xml:space="preserve"><tspan x="60" y="27" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Publisher Adapter</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-DB-25" transform="matrix(1 0 0 1 1248.0114 664.07434)">
+                        <g transform="matrix(1 0 0 1 -72 -41.07435)">
+                            <path fill="#ececff" stroke="#9370db" d="M 0 13.382899 C 0 20.77407 32.235497 26.765799 72 26.765799 C 111.7645 26.765799 144 20.77407 144 13.382899 C 144 5.991728 111.7645 0 72 0 C 32.235497 0 0 5.991728 0 13.382899 L 0 68.7658 C 0 76.15697 32.235497 82.1487 72 82.1487 C 111.7645 82.1487 144 76.15697 144 68.7658 L 144 13.382899"/>
+                        </g>
+                        <g transform="matrix(1 0 0 1 -60 1)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 18 L 0 18 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">PostgreSQL</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g id="merman-flowchart-LISTENER-26" transform="matrix(1 0 0 1 1448.0114 664.07434)">
+                        <path fill="#ececff" stroke="#9370db" d="M -76 -30 L 76 -30 L 76 30 L -76 30 Z"/>
+                        <g transform="matrix(1 0 0 1 -60 -18)">
+                            <g>
+                                <g>
+                                    <g>
+                                        <g opacity="0">
+                                            <path fill="none" stroke="none" visibility="hidden" d="M 0 0 L 120 0 L 120 36 L 0 36 Z"/>
+                                        </g>
+                                        <text xml:space="preserve"><tspan x="60" y="9" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Local Event </tspan></tspan></text>
+                                        <text xml:space="preserve"><tspan x="60" y="27" text-anchor="middle"><tspan font-family="Inter" font-size="12" dominant-baseline="central" alignment-baseline="central" fill="#222222" stroke="none">Listeners</tspan></tspan></text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

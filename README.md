@@ -1,23 +1,37 @@
 # TMF621 Trouble Ticket API
 
+[Wersja polska](README.pl.md)
+
 [![CI](https://github.com/JacekOrlowski/TMF621-Trouble-Ticket-API/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/JacekOrlowski/TMF621-Trouble-Ticket-API/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot 3.5.8](https://img.shields.io/badge/Spring%20Boot-3.5.8-brightgreen)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-blue)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 
-A tenant-scoped trouble ticket service built with Java 21, Spring Boot 3.5,
-PostgreSQL 16 and OAuth2 client credentials. It implements a **subset** of
-[TMF621 v5.0.1](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml).
-The [application contract](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/static/openapi/trouble-ticket.yaml)
-drives both OpenAPI Generator and Swagger UI.
+This REST API for managing trouble tickets implements a simplified version
+of the TMF621 v5.0.1 specification.
+
+It uses Java 21, Spring Boot 3.5, PostgreSQL 16 and the OAuth2 `client_credentials` grant.
+
+The repository includes an unchanged copy of the official
+[TMF621 v5.0.1 specification](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/openapi/TMF621-Trouble_Ticket-v5.0.1.oas.yaml).
+The [`trouble-ticket.yaml`](microservices/trouble-ticket-api/trouble-ticket-adapters/src/main/resources/static/openapi/trouble-ticket.yaml)
+file, that was created from original specification, defines the simplified API contract implemented by this service.
+
+OpenAPI Generator reads `trouble-ticket.yaml` to generate the Java REST interface
+and data models. Swagger UI reads the same file to display the available operations.
 
 ## Try it locally
 
 Run `docker compose up --build` from the repository root. Docker publishes
 PostgreSQL on port 5432, the authorization server on 9000 and the API on 8080
-on the loopback interface. To override demo credentials, edit `.env` or copy `.env.example`
-to `.env` if it does not exist. Use these defaults only for local testing.
+on the loopback interface.
+
+**The `.env` file is optional.** The project runs locally with the defaults in
+`compose.yaml`. Docker Compose automatically reads `.env` from the repository root
+when you run the command there. To override the defaults, edit `.env` or copy
+`.env.example` to `.env` if the file does not exist. Use the demo credentials
+only for local testing.
 
 1. Request an access token using the demo client.
 
@@ -64,11 +78,16 @@ All paths are relative to `/tmf-api/troubleTicket/v5`.
 | PATCH | `/troubleTicket/{id}` | 200 with the closed ticket |
 | POST | `/troubleTicket/{id}/note` | 201 with a server-dated note attributed to the JWT subject |
 
-The original specification illustrates adding a note with JSON Patch at
-`/note`. This demo reserves PATCH for closing with `application/json` and
-provides the dedicated note endpoint as an extension. Closing a ticket twice
-preserves the original reason and history. Notes may be added after closure.
-External identifiers are references. Each successful create request creates a new ticket.
+- **Creating tickets.** If you send the same `POST /troubleTicket` request twice
+  and both requests succeed, you get two separate tickets. An external identifier
+  simply links a ticket to a record in another system, such as a CRM.
+- **Closing tickets.** This API uses `PATCH` only to close tickets. Send the request
+  body as `application/json`. If you close a ticket again, the API keeps the
+  original reason and adds no new entry to the status history.
+- **Adding notes.** To add a note, use `POST /troubleTicket/{id}/note`.
+  You can also add notes to closed tickets. This project provides a dedicated
+  endpoint for adding notes, while the TMF621 specification illustrates this
+  operation by updating the ticket with `PATCH`.
 
 GET requires `tickets.read`. POST and PATCH require `tickets.write`.
 The JWT claim `tenant_id` controls access independently of the submitted
@@ -77,50 +96,75 @@ The demo server issues tokens for one tenant. Integration tests exercise multipl
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Client["API client (curl)"]
-    Swagger["Swagger UI"]
-    Auth["OAuth2 authorization server :9000"]
+![Hexagonal architecture of the ticket service, its ports and adapters](docs/architecture/hexagonal-architecture.svg)
 
-    subgraph API["Trouble Ticket API :8080"]
-        Security["Spring Security"]
-        Controller["TroubleTicketController"]
-        Transactions["Input ports · Transactional decorators"]
-        Services["Command and query services"]
-        Aggregate["TroubleTicket aggregate"]
-        Repository["JPA persistence adapter"]
-        Publisher["Spring event publisher"]
-        Listener["After-commit listener"]
-
-        Security -->|Validate JWT and check scopes| Controller
-        Controller -->|Commands and queries| Transactions
-        Transactions --> Services
-        Services --> Aggregate
-        Services -->|TroubleTicketRepository| Repository
-        Services -->|DomainEventPublisher| Publisher
-        Publisher -.->|After transaction commit| Listener
-    end
-
-    DB[("PostgreSQL 16 :5432")]
-    Client -->|Request JWT with client credentials| Auth
-    Client -->|Bearer JWT| Security
-    Swagger -->|Bearer JWT| Security
-    Security -.->|Fetch public keys via JWKS| Auth
-    Repository -->|Hibernate| DB
-```
+Solid arrows show which components use each other. Dashed arrows point from
+implementations to the ports they implement. The dotted arrow shows how Spring
+delivers events to the listener. The application owns both sets of ports. The domain depends only on Java.
 
 In the Swagger UI workflow, obtain a token with curl and paste it into **Authorize**.
 Spring Security verifies the token locally using the authorization server's public keys.
 
-The REST adapter implements the generated OpenAPI interface. It maps validated
-requests and JWT claims to commands and queries. The boot module registers two
-transactional decorators as the implementations of the five input ports.
-Each command runs in one transaction. Queries use read-only transactions.
+The REST controller implements an interface generated from the OpenAPI specification.
+It builds a command or query from the request and the JWT. For example, when adding
+a note, the controller gets the note text from the request and the tenant ID and
+author from the token.
 
-The JPA adapter restores the aggregate from tenant-scoped queries and updates
-managed entities, preserving optimistic locking and ordered collections.
-A concurrent edit returns HTTP 409. Hibernate updates the local demo schema on startup.
+Each of the five API operations has its own interface in the application layer,
+called an **input port**. The controller uses that port to call one of two services.
+
+- The **command service** creates and closes tickets and adds notes.
+  Spring runs each operation in a transaction (`@Transactional`).
+- The **query service** lists tickets or retrieves the details of a single ticket.
+  Spring runs each query in a read-only transaction (`@Transactional(readOnly = true)`).
+
+Spring discovers both services through the `@Service` annotation. When the controller
+calls a service method, a Spring proxy starts a transaction or joins an existing one.
+
+The JPA adapter loads only tickets that belong to the tenant identified in the JWT.
+It uses the stored data to rebuild the `TroubleTicket` **aggregate**, an object
+that combines the ticket data with the rules for changing it. When saving changes,
+the adapter preserves the order of notes and status changes.
+
+**Optimistic locking** prevents one update from overwriting another. Suppose the
+API processes two updates at the same time. Both read version 3 of a ticket from
+the database. The first update saves version 4. The second still uses version 3,
+so the API rejects it and returns `HTTP 409 Conflict`.
+
+On startup, Hibernate updates the schema of the local demo database.
+
+### Domain event flow
+
+```text
+TroubleTicketCommandService
+             │
+             ▼
+DomainEventPublisher                 ← output port
+             △
+             ┆ implements
+SpringDomainEventPublisher           ← outbound adapter
+             │
+             ▼
+ApplicationEventPublisher            ← Spring event infrastructure
+             ⋮
+             ⋮ AFTER_COMMIT
+             ▼
+TroubleTicketEventListener           ← event listener
+```
+
+When a ticket is closed for the first time, the aggregate records a
+`TroubleTicketClosed` event. The command service asks the repository to save
+the ticket and publishes the event through the `DomainEventPublisher` port.
+The `SpringDomainEventPublisher` adapter calls `ApplicationEventPublisher.publishEvent()`
+while the transaction is still open. Spring handles listener invocation.
+
+The `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)` annotation
+determines when Spring calls `TroubleTicketEventListener.handle()`.
+
+- **On commit**, the listener logs the event type and ID.
+- **On rollback**, Spring skips the listener. No ticket closure is logged.
+
+Delivery is local and has no durable retry mechanism.
 
 ## Architecture Evolution
 
@@ -131,17 +175,14 @@ identify project milestones. The reference specification remains TMF621 v5.0.1.
 | Version | Architecture | Key concepts | Status |
 | --- | --- | --- | --- |
 | v1.0.0 | Layered architecture | Anemic domain model, business logic in services, JPA persistence | Completed |
-| v2.0.0 | Hexagonal architecture with Domain-Driven Design (DDD) | Ports and adapters, rich domain model, local domain events | In progress |
+| v2.0.0 | Hexagonal architecture with Domain-Driven Design (DDD) | Ports and adapters, rich domain model, local domain events | Completed |
 | v3.0.0 | Event-driven microservices | Apache Kafka, transactional outbox, asynchronous messaging | Planned |
 
 The **v2.0.0** `TroubleTicket` aggregate now handles creation, closure and
 note addition in plain Java. Closing a ticket twice preserves the original
 reason and timestamps. Notes remain available after closure. The aggregate
 records `TroubleTicketCreated`, `TroubleTicketClosed` and `TroubleTicketNoteAdded`
-in memory. Restoring a ticket from storage produces no events. The Spring
-adapter passes events to `ApplicationEventPublisher` within the transaction.
-The listener logs only the event type and ID after commit. Delivery is local
-and has no durable retry mechanism.
+in memory. Restoring a ticket from storage produces no events.
 
 In **v3.0.0**, the application will store integration events in PostgreSQL in
 the same transaction as the ticket changes. A relay will publish them to Kafka
@@ -149,14 +190,23 @@ for a separate notification service to consume.
 
 ## Maven modules
 
-The `microservices/trouble-ticket-api` parent builds four modules.
+The four modules in `microservices/trouble-ticket-api` form a single service.
 
-| Module | Current responsibility |
+| Module | What does it do? |
 | --- | --- |
-| `trouble-ticket-domain` | Ticket lifecycle, notes, value objects and restoration of saved state. Depends only on Java 21 at runtime. |
-| `trouble-ticket-application` | Five use case ports, command and query services, immutable results, repository and event publisher ports. Depends only on the domain module at runtime. |
-| `trouble-ticket-adapters` | Inbound REST adapter, OpenAPI generation, MapStruct, outbound JPA and Spring event adapters. |
-| `trouble-ticket-boot` | Composition root, transactional decorators, runtime configuration and integration tests. |
+| `trouble-ticket-domain` | Defines the rules for creating and closing tickets and adding notes. |
+| `trouble-ticket-application` | Coordinates the five API operations. It calls the domain logic and decides when to save changes and publish events. |
+| `trouble-ticket-adapters` | Handles REST requests, reads and writes data in PostgreSQL, and passes events to Spring. |
+| `trouble-ticket-boot` | Wires the components together, configures the service and starts it. It also contains integration and architecture tests. |
+
+The domain module needs only Java 21 at runtime. The application module uses
+the domain and two Spring libraries. Spring discovers services through
+`spring-context`, and `spring-tx` lets the services declare transaction boundaries.
+
+The `trouble-ticket-boot` module's Maven dependencies put classes from the other
+modules on the runtime classpath. Since `TroubleTicketApiApplication` is annotated
+with `@SpringBootApplication` and lives in `tmf621.ticket`, Spring scans that package
+and its subpackages for components such as `SpringDomainEventPublisher`.
 
 ## Build and tests
 
@@ -164,10 +214,14 @@ GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on pushes to `ma
 and pull requests targeting `main`. It builds both services with Java 21 and runs
 the integration tests against a temporary PostgreSQL 16 instance managed by Testcontainers.
 
-ArchUnit tests in `trouble-ticket-boot` check production classes across all four
-ticket modules. The domain can use only its own types and `java.*`. The application
-can also use domain types. Inbound and outbound adapters must remain independent
-of each other. The generated OpenAPI interfaces and models belong to the inbound side.
+ArchUnit tests in `trouble-ticket-boot` check that production code across all
+four modules follows three architecture rules.
+
+- **The domain** can use only its own code and the `java.*` packages.
+- **The application layer** can also use domain code. Its only allowed Spring
+  dependencies are `@Service` and `@Transactional` in the service package.
+- **Inbound and outbound adapters** must not depend on each other. ArchUnit treats
+  the interfaces and models generated from OpenAPI as part of the REST adapter.
 
 Open `TMF621-Trouble-Ticket-API/pom.xml` as a project in IntelliJ IDEA. Set `JAVA_HOME` to JDK 21 and start
 Docker for the PostgreSQL Testcontainers tests. Run the Maven wrapper from the root.

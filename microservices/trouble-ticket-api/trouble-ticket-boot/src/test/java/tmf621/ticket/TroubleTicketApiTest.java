@@ -243,11 +243,55 @@ class TroubleTicketApiTest {
                 .andExpect(status().isBadRequest());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"relatedParty", "relatedEntity", "externalIdentifier"})
+    void rejectsNullCollectionElements(String field) throws Exception {
+        ObjectNode request = (ObjectNode) json.readTree(REQUEST);
+        request.withArray(field).addNull();
+        mvc.perform(post(PATH).with(client("null-item")).contentType(APPLICATION_JSON).content(request.toString()))
+                .andExpect(status().isBadRequest());
+        assertThat(retrieve(PATH, "null-item").size()).isZero();
+        verifyNoInteractions(listener);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"description", "severity", "ticketType"})
+    void rejectsUnicodeWhitespaceOnCreation(String field) throws Exception {
+        ObjectNode request = (ObjectNode) json.readTree(REQUEST);
+        request.put(field, " \u2003 ");
+        mvc.perform(post(PATH).with(client("blank")).contentType(APPLICATION_JSON).content(request.toString()))
+                .andExpect(status().isBadRequest());
+        assertThat(retrieve(PATH, "blank").size()).isZero();
+        verifyNoInteractions(listener);
+    }
+
+    @Test
+    void readsLegacyUnicodeWhitespaceWithoutChangingStoredValues() throws Exception {
+        String path = createTicket("legacy-space");
+        mvc.perform(addNote(path).with(client("legacy-space"))).andExpect(status().isCreated());
+        String space = "\u2003";
+        jdbc.update("update trouble_ticket set description = ?, severity = ?, ticket_type = ? where tenant_id = ?",
+                space, space, space, "legacy-space");
+        UUID id = UUID.fromString(path.substring(PATH.length() + 1));
+        jdbc.update("update ticket_note set text = ? where ticket_id = ?", space, id);
+
+        JsonNode ticket = retrieve(path, "legacy-space");
+        assertThat(ticket.path("description").asText()).isEqualTo(space);
+        assertThat(ticket.path("severity").asText()).isEqualTo(space);
+        assertThat(ticket.path("ticketType").asText()).isEqualTo(space);
+        assertThat(ticket.at("/note/0/text").asText()).isEqualTo(space);
+        assertThat(retrieve(PATH, "legacy-space").get(0)).isEqualTo(ticket);
+        mvc.perform(close(path).with(client("legacy-space"))).andExpect(status().isOk());
+        assertThat(retrieve(path, "legacy-space").path("description").asText()).isEqualTo(space);
+    }
+
     @Test
     void rejectsInvalidUpdatesWithoutChangingState() throws Exception {
         String ticket = createTicket("validation");
         JsonNode before = retrieve(ticket, "validation");
         mvc.perform(addNote(ticket).with(client("validation")).content("{\"text\":\"  \"}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(addNote(ticket).with(client("validation")).content("{\"text\":\"\u2003\"}"))
                 .andExpect(status().isBadRequest());
         mvc.perform(close(ticket).with(client("validation")).content("{\"status\":\"pending\"}"))
                 .andExpect(status().isBadRequest());

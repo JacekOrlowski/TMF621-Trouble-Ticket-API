@@ -38,6 +38,10 @@ public final class TroubleTicket {
     }
 
     public static TroubleTicket create(TenantId tenantId, TicketDetails details, Instant now) {
+        // Restored v1 values follow the original regex. New writes also reject Unicode whitespace.
+        if (details.description().value().isBlank() || details.severity().isBlank() || details.ticketType().isBlank()) {
+            throw new IllegalArgumentException("Description, severity and ticket type are required");
+        }
         StatusChange initial = new StatusChange(TicketStatus.ACKNOWLEDGED, now, null);
         TroubleTicketId id = TroubleTicketId.generate();
         TroubleTicket ticket = new TroubleTicket(id, tenantId, details, now, List.of(initial), List.of());
@@ -70,6 +74,9 @@ public final class TroubleTicket {
 
     public Note addNote(String author, String text, Instant now) {
         validateUpdateTime(now);
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Note text is required");
+        }
         Note note = new Note(NoteId.generate(), author, text, now);
         notes.add(note);
         lastUpdate = now;
